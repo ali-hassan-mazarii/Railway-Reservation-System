@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Available Trains{% endblock %}
+{% block content %}
+
+<h1 class="page-title">🚉 Available Trains</h1>
+
+{% if trains|length == 0 %}
+    <p class="empty">No trains are available right now.</p>
+{% endif %}
+
+<div class="card-grid">
+    {% for train in trains %}
+        {% include "_train_card.html" %}
+    {% endfor %}
+</div>
+
+{% endblock %}

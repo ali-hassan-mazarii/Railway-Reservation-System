@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+
+<h1 class="page-title">{{ title }}</h1>
+
+{% if message %}
+    <div class="alert alert-{{ message_type }}">{{ message }}</div>
+{% endif %}
+
+{% if tickets|length == 0 %}
+    <p class="empty">{{ empty_text or "No tickets found." }}</p>
+{% endif %}
+
+<div class="ticket-list">
+    {% for t in tickets %}
+        {% include "_ticket.html" %}
+    {% endfor %}
+</div>
+
+<div class="center">
+    {% if back_to_admin %}
+        <a class="btn btn-light" href="/admin">⬅ Back to Admin Panel</a>
+    {% else %}
+        <a class="btn btn-light" href="/">🏠 Back to Home</a>
+    {% endif %}
+</div>
+
+{% endblock %}

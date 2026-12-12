@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Edit Train{% endblock %}
+{% block content %}
+
+<h1 class="page-title">✏️ Edit: {{ train.name }} ({{ train.number }})</h1>
+
+<div class="two-columns">
+
+    <form class="card form-card" method="post" action="/admin/train/{{ train.number }}/details">
+        <h2>Train details</h2>
+        <label>Train name</label>
+        <input type="text" name="name" value="{{ train.name }}" required>
+        <label>Source</label>
+        <input type="text" name="source" value="{{ train.source }}" required>
+        <label>Destination</label>
+        <input type="text" name="destination" value="{{ train.destination }}" required>
+        <label>Departure (e.g. 08:00 AM)</label>
+        <input type="text" name="departure" value="{{ train.departure }}" required>
+        <label>Arrival (e.g. 06:00 PM or 08:00 AM (Next Day))</label>
+        <input type="text" name="arrival" value="{{ train.arrival }}" required>
+        <button class="btn btn-block" type="submit">Save Details</button>
+    </form>
+
+    <div class="card form-card">
+        <h2>Class fares &amp; seats</h2>
+        <p class="muted">Each class is saved on its own.</p>
+        {% for c in CLASS_NAMES %}
+            <div class="class-box">
+                <h3>{{ c }} Class</h3>
+                <form class="inline-form" method="post" action="/admin/train/{{ train.number }}/fare">
+                    <input type="hidden" name="class_name" value="{{ c }}">
+                    <label>Fare (Rs.)</label>
+                    <input type="number" name="fare" min="1" value="{{ train.fares[c] }}" required>
+                    <button class="btn btn-small" type="submit">Save Fare</button>
+                </form>
+                <form class="inline-form" method="post" action="/admin/train/{{ train.number }}/seats">
+                    <input type="hidden" name="class_name" value="{{ c }}">
+                    <label>Seats</label>
+                    <input type="number" name="seats" min="{{ minimum[c] }}" max="100" value="{{ train.seats[c] }}" required>
+                    <button class="btn btn-small" type="submit">Save Seats</button>
+                </form>
+                <small class="muted">Minimum seats allowed: {{ minimum[c] }}</small>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<div class="center"><a class="btn btn-light" href="/admin/trains">⬅ Back to Trains</a></div>
+
+{% endblock %}

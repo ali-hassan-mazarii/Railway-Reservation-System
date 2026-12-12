@@ -1,0 +1,47 @@
+{
+    "trains": [
+        {
+            "number": "11028",
+            "name": "Chennai Express",
+            "source": "Karachi",
+            "destination": "Lahore",
+            "departure": "08:00 AM",
+            "arrival": "06:00 PM",
+            "fares": {
+                "Business": 8200,
+                "Middle": 6300,
+                "Third": 4600
+            },
+            "seats": {
+                "Business": 10,
+                "Middle": 10,
+                "Third": 10
+            }
+        },
+        {
+            "number": "104",
+            "name": "Pakistan Express",
+            "source": "Karachi",
+            "destination": "Rawalpindi",
+            "departure": "10:00 AM",
+            "arrival": "08:00 AM (Next Day)",
+            "fares": {
+                "Business": 7500,
+                "Middle": 5500,
+                "Third": 4000
+            },
+            "seats": {
+                "Business": 10,
+                "Middle": 10,
+                "Third": 10
+            }
+        }
+    ],
+    "passengers": [],
+    "bookings": [],
+    "payments": [],
+    "counters": {
+        "11028": 0,
+        "104": 0
+    }
+}

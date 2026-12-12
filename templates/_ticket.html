@@ -1,0 +1,34 @@
+<article class="ticket {% if t.status == 'Cancelled' %}ticket-cancelled{% endif %}">
+    <div class="ticket-top">
+        <div>
+            <small>BOOKING ID</small>
+            <h3>{{ t.booking_id }}</h3>
+        </div>
+        {% if t.status == 'Confirmed' %}
+            <span class="badge badge-green">Confirmed</span>
+        {% else %}
+            <span class="badge badge-red">Cancelled</span>
+        {% endif %}
+    </div>
+
+    <div class="ticket-route">
+        <strong>{{ t.source }}</strong> <span>➜</span> <strong>{{ t.destination }}</strong>
+        <small>{{ t.train_name }} ({{ t.train_number }})</small>
+    </div>
+
+    <div class="ticket-grid">
+        <div><small>Passenger</small><strong>{{ t.passenger_name }}</strong></div>
+        <div><small>CNIC</small><strong>{{ t.cnic }}</strong></div>
+        <div><small>Phone</small><strong>{{ t.phone }}</strong></div>
+        <div><small>Journey Date</small><strong>{{ t.journey_date }}</strong></div>
+        <div><small>Departure</small><strong>{{ t.departure }}</strong></div>
+        <div><small>Arrival</small><strong>{{ t.arrival }}</strong></div>
+        <div><small>Class</small><strong>{{ t["class"] }}</strong></div>
+        <div><small>Seat</small><strong>{{ t.seat_number }}</strong></div>
+        <div><small>Fare</small><strong>Rs. {{ t.fare }}</strong></div>
+        <div><small>Payment</small><strong>{{ t.payment_method }} - {{ t.payment_status }}</strong></div>
+        {% if t.status == 'Cancelled' %}
+            <div><small>Cancelled on</small><strong>{{ t.cancelled_on }}</strong></div>
+        {% endif %}
+    </div>
+</article>

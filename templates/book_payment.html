@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+
+<h1 class="page-title">🎫 Book Ticket</h1>
+<div class="steps"><span class="step done">1. Trip</span><span class="step done">2. Seat &amp; Passenger</span><span class="step active">3. Payment</span></div>
+
+<form class="card form-card wide" method="post" action="/book/confirm">
+    <h2>Booking summary</h2>
+    <table class="table">
+        <tr><td>Train</td><td>{{ d.train.name }} ({{ d.train.number }})</td></tr>
+        <tr><td>Route</td><td>{{ d.train.source }} ➜ {{ d.train.destination }}</td></tr>
+        <tr><td>Journey date</td><td>{{ d.date }}</td></tr>
+        <tr><td>Class / Seat</td><td>{{ d.class_name }} Class / Seat {{ d.seat }}</td></tr>
+        <tr><td>Passenger</td><td>{{ d.name }}</td></tr>
+        <tr><td>CNIC</td><td>{{ d.cnic }}</td></tr>
+        <tr><td>Phone</td><td>{{ d.phone }}</td></tr>
+        <tr class="total"><td>Total fare</td><td>Rs. {{ d.fare }}</td></tr>
+    </table>
+
+    <input type="hidden" name="train" value="{{ d.train.number }}">
+    <input type="hidden" name="date" value="{{ d.date }}">
+    <input type="hidden" name="class_name" value="{{ d.class_name }}">
+    <input type="hidden" name="seat" value="{{ d.seat }}">
+    <input type="hidden" name="name" value="{{ d.name }}">
+    <input type="hidden" name="cnic" value="{{ d.cnic }}">
+    <input type="hidden" name="phone" value="{{ d.phone }}">
+
+    <h2>Payment method</h2>
+    <div class="pay-options">
+        <label class="pay-option">
+            <input type="radio" name="method" value="Cash" checked>
+            <span>💵 <strong>Cash</strong><small>Pay at Counter</small></span>
+        </label>
+        <label class="pay-option">
+            <input type="radio" name="method" value="Card">
+            <span>💳 <strong>Card</strong><small>Demo simulation</small></span>
+        </label>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>Demo mode:</strong> Card payment is only a SIMULATION.
+        No real card is charged and no real transaction happens.
+    </div>
+
+    <label for="card">Demo card number (only needed for Card, 16 digits)</label>
+    <input type="text" name="card" id="card" placeholder="4111111111111111">
+
+    <button class="btn btn-block" type="submit" name="action" value="pay">✅ Confirm Booking</button>
+    <button class="btn btn-danger btn-block" type="submit" name="action" value="cancel" formnovalidate>✖ Cancel Payment (no booking)</button>
+</form>
+
+{% endblock %}

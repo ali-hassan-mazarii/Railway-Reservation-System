@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Book Ticket{% endblock %}
+{% block content %}
+
+<h1 class="page-title">🎫 Book Ticket</h1>
+<div class="steps"><span class="step active">1. Trip</span><span class="step">2. Seat &amp; Passenger</span><span class="step">3. Payment</span></div>
+
+<div class="two-columns">
+    <form class="card form-card" method="get" action="/book">
+        <h2>Step 1: Choose your trip</h2>
+
+        <label for="train">Train</label>
+        <select name="train" id="train" required>
+            <option value="">-- Select train --</option>
+            {% for train in trains %}
+                <option value="{{ train.number }}" {% if form.get('train') == train.number %}selected{% endif %}>
+                    {{ train.name }} ({{ train.source }} to {{ train.destination }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="date">Journey date</label>
+        <input type="date" name="date" id="date" min="{{ today }}" value="{{ form.get('date', '') }}" required>
+
+        <label for="class_name">Class</label>
+        <select name="class_name" id="class_name" required>
+            <option value="">-- Select class --</option>
+            {% for c in CLASS_NAMES %}
+                <option value="{{ c }}" {% if form.get('class_name') == c %}selected{% endif %}>{{ c }} Class</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-block" type="submit">Next: Choose Seat ➜</button>
+        <a class="btn btn-light btn-block" href="/">Back</a>
+    </form>
+
+    <div>
+        {% for train in trains %}
+            {% include "_train_card.html" %}
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

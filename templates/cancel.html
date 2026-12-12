@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Cancel Ticket{% endblock %}
+{% block content %}
+
+<h1 class="page-title">❌ Cancel Train Ticket</h1>
+
+<form class="card form-card inline-form" method="post" action="/cancel">
+    <input type="text" name="booking_id" placeholder="Booking ID, e.g. 11028_0001" required autofocus>
+    <button class="btn" type="submit">Find Ticket</button>
+</form>
+
+{% if ticket %}
+    <div class="ticket-list">
+        {% set t = ticket %}
+        {% include "_ticket.html" %}
+    </div>
+    <form class="center" method="post" action="/cancel/confirm"
+          onsubmit="return confirm('Do you really want to cancel this ticket?');">
+        <input type="hidden" name="booking_id" value="{{ ticket.booking_id }}">
+        <button class="btn btn-danger" type="submit">Yes, Cancel This Ticket</button>
+        <a class="btn btn-light" href="/cancel">No, Keep It</a>
+    </form>
+{% endif %}
+
+{% endblock %}

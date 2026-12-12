@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Railway Reservation System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/">🚆 Railway Reservation</a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/trains">Trains</a>
+        <a href="/search">Search</a>
+        <a href="/book">Book</a>
+        <a href="/cancel">Cancel</a>
+        <a href="/reservations">Reservations</a>
+        <a href="/ticket">Ticket Details</a>
+        <a href="/admin" class="nav-admin">🔐 Admin</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    Railway Reservation System &bull; Student Project (Python + Flask + JSON)
+</footer>
+
+</body>
+</html>
